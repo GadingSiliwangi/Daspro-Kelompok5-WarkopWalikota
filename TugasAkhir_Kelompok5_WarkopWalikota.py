@@ -55,3 +55,34 @@ def gading_proses_pesanan():
                 + gading_teks_stok
             )
         print("  0. Selesai Memesan")
+
+ if not gading_ada_stok:
+            print("Maaf, seluruh stok menu sudah HABIS.")
+            break
+
+        gading_input_kode = input("Masukkan kode menu (0 untuk selesai): ").strip()
+        if not gading_input_kode.isdigit():
+            print("Kode menu harus berupa angka yang valid.")
+            continue
+
+        gading_kode_pilih = int(gading_input_kode)
+        if gading_kode_pilih == 0:
+            break
+
+        gading_indeks = -1
+        for gading_i in range(len(gading_kode_menu)):
+            if gading_kode_menu[gading_i] == gading_kode_pilih:
+                gading_indeks = gading_i
+
+        if gading_indeks == -1:
+            print("Kode menu tidak tersedia. Silakan pilih sesuai daftar.")
+            continue
+
+        if gading_stok_menu[gading_indeks] == 0:
+            print("Maaf, " + gading_nama_menu[gading_indeks] + " sudah HABIS.")
+            continue
+
+        gading_input_jumlah = input("Masukkan jumlah porsi: ").strip()
+        if not gading_input_jumlah.isdigit():
+            print("Jumlah porsi harus berupa angka bulat positif.")
+            continue
