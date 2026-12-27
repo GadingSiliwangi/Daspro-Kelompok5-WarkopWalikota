@@ -208,5 +208,9 @@ def fahri_cek_voucher(fahri_kode, fahri_nama):
     fahri_kode_bersih = fahri_kode.strip()
     fahri_nama_bersih = fahri_nama.strip()
 
-    
+    if len(fahri_kode_bersih) != 8:
+        return False
+    if len(fahri_nama_bersih) == 0:
+        return False
+        
     
