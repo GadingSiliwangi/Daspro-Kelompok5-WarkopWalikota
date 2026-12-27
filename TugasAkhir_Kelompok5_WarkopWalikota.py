@@ -245,3 +245,33 @@ def gading_nail_fahri_laporan_harian(
     gading_total=0
 ):
 
+    if gading_nail_fahri_mode == "simpan":
+        # Tahap 1 — Gading Siliwangi: mencetak struk di terminal
+        print("\nSTRUK TRANSAKSI WARKOP WALIKOTA")
+        print("Pelanggan : " + gading_nama)
+        print("\nDetail Pesanan:")
+        if gading_pesan_nama is not None:
+            for gading_i in range(len(gading_pesan_nama)):
+                print(
+                    "  "
+                    + gading_pesan_nama[gading_i]
+                    + " x"
+                    + str(gading_pesan_jumlah[gading_i])
+                    + " (Rp "
+                    + str(gading_pesan_harga[gading_i])
+                    + ") = Rp "
+                    + str(gading_pesan_subtotal[gading_i])
+                )
+
+        print("\nSubtotal                  : Rp " + str(gading_subtotal))
+        if gading_diskon > 0:
+            print("Diskon Minuman Dingin 15% : -Rp " + str(gading_diskon))
+        else:
+            print("Diskon Minuman Dingin 15% : Rp 0")
+        if gading_voucher > 0:
+            print("Potongan Voucher          : -Rp " + str(gading_voucher))
+        else:
+            print("Potongan Voucher          : Rp 0")
+        print("Biaya Admin               : Rp " + str(gading_admin))
+        print("Total Bayar               : Rp " + str(gading_total))
+        print("Terima kasih telah berkunjung ke Warkop Walikota.")
