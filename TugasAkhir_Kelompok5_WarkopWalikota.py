@@ -303,5 +303,74 @@ def gading_nail_fahri_laporan_harian(
         return nail_total_bayar
 
     elif gading_nail_fahri_mode == "rekap":
+        # Tahap 3 — Moh. Fahri: membaca ulang laporan harian dan menampilkan rekap
+        fahri_nama_file = "laporan_warkop_walikota.txt"
+        fahri_file = open(fahri_nama_file, "r")
+        fahri_daftar_baris = fahri_file.readlines()
+        fahri_file.close()
+
+        fahri_jumlah_transaksi = 0
+        fahri_total_pendapatan = 0
+        fahri_total_diskon = 0
+        fahri_total_voucher = 0
+        fahri_total_admin = 0
+
+        print("\nREKAP LAPORAN HARIAN WARKOP WALIKOTA")
+        print("\nRiwayat Transaksi:")
+        for fahri_baris in fahri_daftar_baris:
+            fahri_baris = fahri_baris.strip()
+            if fahri_baris == "":
+                continue
+            fahri_kolom = fahri_baris.split("|")
+            if len(fahri_kolom) != 6:
+                continue
+            if (
+                not fahri_kolom[1].isdigit()
+                or not fahri_kolom[2].isdigit()
+                or not fahri_kolom[3].isdigit()
+                or not fahri_kolom[4].isdigit()
+                or not fahri_kolom[5].isdigit()
+            ):
+                continue
+
+            fahri_nama_trx = fahri_kolom[0]
+            fahri_sub_trx = int(fahri_kolom[1])
+            fahri_diskon_trx = int(fahri_kolom[2])
+            fahri_voucher_trx = int(fahri_kolom[3])
+            fahri_admin_trx = int(fahri_kolom[4])
+            fahri_total_trx = int(fahri_kolom[5])
+
+            fahri_jumlah_transaksi = fahri_jumlah_transaksi + 1
+            fahri_total_pendapatan = fahri_total_pendapatan + fahri_total_trx
+            fahri_total_diskon = fahri_total_diskon + fahri_diskon_trx
+            fahri_total_voucher = fahri_total_voucher + fahri_voucher_trx
+            fahri_total_admin = fahri_total_admin + fahri_admin_trx
+
+            print(
+                "  "
+                + str(fahri_jumlah_transaksi)
+                + ". "
+                + fahri_nama_trx
+                + " | Subtotal: Rp "
+                + str(fahri_sub_trx)
+                + " | Diskon: Rp "
+                + str(fahri_diskon_trx)
+                + " | Voucher: Rp "
+                + str(fahri_voucher_trx)
+                + " | Admin: Rp "
+                + str(fahri_admin_trx)
+                + " | Total: Rp "
+                + str(fahri_total_trx)
+            )
+
+        if fahri_jumlah_transaksi == 0:
+            print("  Belum ada data transaksi valid di dalam file laporan.")
+        else:
+            print("\nRingkasan Harian:")
+            print("  Total Transaksi         : " + str(fahri_jumlah_transaksi))
+            print("  Total Diskon Diberikan  : Rp " + str(fahri_total_diskon))
+            print("  Total Potongan Voucher  : Rp " + str(fahri_total_voucher))
+            print("  Total Biaya Admin       : Rp " + str(fahri_total_admin))
+            print("  Total Pendapatan Harian : Rp " + str(fahri_total_pendapatan))
 
         
