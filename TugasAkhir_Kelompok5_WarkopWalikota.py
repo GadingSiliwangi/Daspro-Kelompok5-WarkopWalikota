@@ -195,13 +195,18 @@ def nail_hitung_diskon_biaya(
     nail_sebelum_admin = nail_subtotal - nail_diskon - nail_potongan_voucher
     if nail_sebelum_admin < 0:
         nail_sebelum_admin = 0
-
-    nail_biaya_admin = 0
+        
     if nail_sebelum_admin < 50000:
         nail_biaya_admin = 2500
 
     nail_total_bayar = nail_sebelum_admin + nail_biaya_admin
     return nail_diskon, nail_potongan_voucher, nail_biaya_admin, nail_total_bayar
-    
+
+# Pembuat: Moh. Fahri NIM: 266250111
+# Memvalidasi kode voucher (8 karakter, 'G', inisial nama kapital, dan 4 digit akhir NIM ketua '0109')
+def fahri_cek_voucher(fahri_kode, fahri_nama):
+    fahri_kode_bersih = fahri_kode.strip()
+    fahri_nama_bersih = fahri_nama.strip()
+
     
     
