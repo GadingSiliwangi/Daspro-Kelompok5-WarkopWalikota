@@ -20,3 +20,38 @@ gading_kategori_menu = [
 ]
 gading_harga_menu = [15000, 12000, 18000, 10000]
 gading_stok_menu = [10, 8, 5, 12]
+
+# Pembuat: Gading Siliwangi (Ketua) NIM: 266250109
+# perulangan pemesanan, validasi input, tampilan stok, dan pengurangan stok 
+def gading_proses_pesanan():
+    gading_subtotal = 0
+    gading_total_minuman = 0
+    gading_jumlah_minuman = 0
+    gading_pesan_nama = []
+    gading_pesan_jumlah = []
+    gading_pesan_harga = []
+    gading_pesan_subtotal = []
+    gading_pesan_lagi = True
+
+    while gading_pesan_lagi:
+        gading_ada_stok = False
+        print("\nDaftar Menu Warkop Walikota:")
+        for gading_i in range(len(gading_kode_menu)):
+            if gading_stok_menu[gading_i] == 0:
+                gading_teks_stok = "HABIS"
+            else:
+                gading_teks_stok = str(gading_stok_menu[gading_i])
+                gading_ada_stok = True
+            print(
+                "  "
+                + str(gading_kode_menu[gading_i])
+                + ". "
+                + gading_nama_menu[gading_i]
+                + " | "
+                + gading_kategori_menu[gading_i]
+                + " | Rp "
+                + str(gading_harga_menu[gading_i])
+                + " | Stok: "
+                + gading_teks_stok
+            )
+        print("  0. Selesai Memesan")
