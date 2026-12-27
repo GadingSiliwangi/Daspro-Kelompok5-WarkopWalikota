@@ -196,7 +196,12 @@ def nail_hitung_diskon_biaya(
     if nail_sebelum_admin < 0:
         nail_sebelum_admin = 0
 
-    
+    nail_biaya_admin = 0
+    if nail_sebelum_admin < 50000:
+        nail_biaya_admin = 2500
+
+    nail_total_bayar = nail_sebelum_admin + nail_biaya_admin
+    return nail_diskon, nail_potongan_voucher, nail_biaya_admin, nail_total_bayar
     
     
     
