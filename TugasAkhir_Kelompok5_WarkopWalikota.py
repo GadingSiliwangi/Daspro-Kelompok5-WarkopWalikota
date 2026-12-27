@@ -86,3 +86,91 @@ def gading_proses_pesanan():
         if not gading_input_jumlah.isdigit():
             print("Jumlah porsi harus berupa angka bulat positif.")
             continue
+
+gading_jumlah_pilih = int(gading_input_jumlah)
+        if gading_jumlah_pilih <= 0:
+            print("Jumlah porsi minimal 1.")
+            continue
+
+        if gading_jumlah_pilih > gading_stok_menu[gading_indeks]:
+            print(
+                "Stok tidak mencukupi. Sisa stok "
+                + gading_nama_menu[gading_indeks]
+                + ": "
+                + str(gading_stok_menu[gading_indeks])
+            )
+            continue
+
+        gading_subtotal_item = gading_harga_menu[gading_indeks] * gading_jumlah_pilih
+        print(
+            "Konfirmasi: "
+            + gading_nama_menu[gading_indeks]
+            + " x"
+            + str(gading_jumlah_pilih)
+            + " = Rp "
+            + str(gading_subtotal_item)
+        )
+
+        gading_konfirmasi = ""
+        while gading_konfirmasi != "y" and gading_konfirmasi != "n":
+            gading_konfirmasi = input("Tambahkan item ini ke pesanan? (y/n): ").strip().lower()
+            if gading_konfirmasi != "y" and gading_konfirmasi != "n":
+                print("Input tidak valid. Ketik 'y' atau 'n'.")
+
+        if gading_konfirmasi == "y":
+            gading_stok_menu[gading_indeks] = gading_stok_menu[gading_indeks] - gading_jumlah_pilih
+            gading_subtotal = gading_subtotal + gading_subtotal_item
+
+            if gading_kategori_menu[gading_indeks] == "Minuman Dingin":
+                gading_total_minuman = gading_total_minuman + gading_subtotal_item
+                gading_jumlah_minuman = gading_jumlah_minuman + gading_jumlah_pilih
+
+            gading_sudah_ada = -1
+            for gading_j in range(len(gading_pesan_nama)):
+                if gading_pesan_nama[gading_j] == gading_nama_menu[gading_indeks]:
+                    gading_sudah_ada = gading_j
+
+            if gading_sudah_ada != -1:
+                gading_pesan_jumlah[gading_sudah_ada] = (
+                    gading_pesan_jumlah[gading_sudah_ada] + gading_jumlah_pilih
+                )
+                gading_pesan_subtotal[gading_sudah_ada] = (
+                    gading_pesan_subtotal[gading_sudah_ada] + gading_subtotal_item
+                )
+            else:
+                gading_pesan_nama.append(gading_nama_menu[gading_indeks])
+                gading_pesan_jumlah.append(gading_jumlah_pilih)
+                gading_pesan_harga.append(gading_harga_menu[gading_indeks])
+                gading_pesan_subtotal.append(gading_subtotal_item)
+
+            if gading_stok_menu[gading_indeks] == 0:
+                gading_sisa_teks = "HABIS"
+            else:
+                gading_sisa_teks = str(gading_stok_menu[gading_indeks])
+            print(
+                "Item ditambahkan. Sisa stok "
+                + gading_nama_menu[gading_indeks]
+                + ": "
+                + gading_sisa_teks
+            )
+        else:
+            print("Item dibatalkan. Stok tidak berkurang.")
+
+        gading_tambah = ""
+        while gading_tambah != "y" and gading_tambah != "n":
+            gading_tambah = input("Tambah pesanan lain? (y/n): ").strip().lower()
+            if gading_tambah != "y" and gading_tambah != "n":
+                print("Input tidak valid. Ketik 'y' atau 'n'.")
+
+        if gading_tambah == "n":
+            gading_pesan_lagi = False
+
+    return (
+        gading_subtotal,
+        gading_total_minuman,
+        gading_jumlah_minuman,
+        gading_pesan_nama,
+        gading_pesan_jumlah,
+        gading_pesan_harga,
+        gading_pesan_subtotal
+    )
