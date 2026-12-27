@@ -213,4 +213,7 @@ def fahri_cek_voucher(fahri_kode, fahri_nama):
     if len(fahri_nama_bersih) == 0:
         return False
         
-    
+    fahri_huruf_awal_ketua = fahri_kode_bersih[0]
+    fahri_huruf_awal_pelanggan = fahri_kode_bersih[1]
+    fahri_inisial_pelanggan = fahri_nama_bersih[0].upper()
+    fahri_nim_ketua = fahri_kode_bersih[2:6]
