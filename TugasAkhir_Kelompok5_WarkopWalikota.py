@@ -217,3 +217,14 @@ def fahri_cek_voucher(fahri_kode, fahri_nama):
     fahri_huruf_awal_pelanggan = fahri_kode_bersih[1]
     fahri_inisial_pelanggan = fahri_nama_bersih[0].upper()
     fahri_nim_ketua = fahri_kode_bersih[2:6]
+
+    if fahri_huruf_awal_ketua != "G":
+        return False
+    if fahri_huruf_awal_pelanggan < "A" or fahri_huruf_awal_pelanggan > "Z":
+        return False
+    if fahri_huruf_awal_pelanggan != fahri_inisial_pelanggan:
+        return False
+    if fahri_nim_ketua != "0109":
+        return False
+
+    return True
