@@ -228,3 +228,20 @@ def fahri_cek_voucher(fahri_kode, fahri_nama):
         return False
 
     return True
+
+# Pembuat: Gading Siliwangi, Nail Al Gifari, dan Moh. Fahri
+# Tahap 1 (Gading): cetak struk transaksi, Tahap 2 (Nail): simpan ke file mode 'a', Tahap 3 (Fahri): baca rekap harian mode 'r'
+def gading_nail_fahri_laporan_harian(
+    gading_nail_fahri_mode,
+    gading_nama="",
+    gading_pesan_nama=None,
+    gading_pesan_jumlah=None,
+    gading_pesan_harga=None,
+    gading_pesan_subtotal=None,
+    gading_subtotal=0,
+    gading_diskon=0,
+    gading_voucher=0,
+    gading_admin=0,
+    gading_total=0
+):
+
