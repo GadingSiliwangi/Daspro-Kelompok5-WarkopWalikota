@@ -192,6 +192,11 @@ def nail_hitung_diskon_biaya(
     if nail_voucher_valid:
         nail_potongan_voucher = 5000
 
+    nail_sebelum_admin = nail_subtotal - nail_diskon - nail_potongan_voucher
+    if nail_sebelum_admin < 0:
+        nail_sebelum_admin = 0
+
+    
     
     
     
