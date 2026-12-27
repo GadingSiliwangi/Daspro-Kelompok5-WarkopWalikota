@@ -183,6 +183,15 @@ def nail_hitung_diskon_biaya(
     nail_jumlah_minuman,
     nail_voucher_valid
 ):
+   
+    nail_diskon = 0
+    if nail_jumlah_minuman > 3:
+        nail_diskon = nail_total_minuman * 15 // 100
+
+    nail_potongan_voucher = 0
+    if nail_voucher_valid:
+        nail_potongan_voucher = 5000
+
     
     
     
