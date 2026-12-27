@@ -174,3 +174,15 @@ gading_jumlah_pilih = int(gading_input_jumlah)
         gading_pesan_harga,
         gading_pesan_subtotal
     )
+
+# Pembuat: Nail Al Gifari NIM: 266250111
+# Menghitung diskon khusus (15% jika > 3 gelas), potongan voucher, dan biaya adminnya
+def nail_hitung_diskon_biaya(
+    nail_subtotal,
+    nail_total_minuman,
+    nail_jumlah_minuman,
+    nail_voucher_valid
+):
+    
+    
+    
