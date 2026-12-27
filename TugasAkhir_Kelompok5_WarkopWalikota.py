@@ -2,7 +2,7 @@
 # Repositori: Daspro-Kelompok5-WarkopWalikota
 # 1. Gading Siliwangi (Ketua) NIM: 266250109
 # 2. Nail Al Gifari NIM: 266250111
-# 3. Moh. Fahri NIM: 266250111
+# 3. Moh. Fahri NIM: 266250110
 
 # 1: Data Menu Awal (Gading Siliwangi)
 gading_kode_menu = [1, 2, 3, 4]
@@ -20,6 +20,7 @@ gading_kategori_menu = [
 ]
 gading_harga_menu = [15000, 12000, 18000, 10000]
 gading_stok_menu = [10, 8, 5, 12]
+
 
 # Pembuat: Gading Siliwangi (Ketua) NIM: 266250109
 # perulangan pemesanan, validasi input, tampilan stok, dan pengurangan stok 
@@ -56,7 +57,7 @@ def gading_proses_pesanan():
             )
         print("  0. Selesai Memesan")
 
- if not gading_ada_stok:
+        if not gading_ada_stok:
             print("Maaf, seluruh stok menu sudah HABIS.")
             break
 
@@ -87,7 +88,7 @@ def gading_proses_pesanan():
             print("Jumlah porsi harus berupa angka bulat positif.")
             continue
 
-gading_jumlah_pilih = int(gading_input_jumlah)
+        gading_jumlah_pilih = int(gading_input_jumlah)
         if gading_jumlah_pilih <= 0:
             print("Jumlah porsi minimal 1.")
             continue
@@ -175,6 +176,7 @@ gading_jumlah_pilih = int(gading_input_jumlah)
         gading_pesan_subtotal
     )
 
+
 # Pembuat: Nail Al Gifari NIM: 266250111
 # Menghitung diskon khusus (15% jika > 3 gelas), potongan voucher, dan biaya adminnya
 def nail_hitung_diskon_biaya(
@@ -183,7 +185,6 @@ def nail_hitung_diskon_biaya(
     nail_jumlah_minuman,
     nail_voucher_valid
 ):
-   
     nail_diskon = 0
     if nail_jumlah_minuman > 3:
         nail_diskon = nail_total_minuman * 15 // 100
@@ -195,12 +196,14 @@ def nail_hitung_diskon_biaya(
     nail_sebelum_admin = nail_subtotal - nail_diskon - nail_potongan_voucher
     if nail_sebelum_admin < 0:
         nail_sebelum_admin = 0
-        
+
+    nail_biaya_admin = 0
     if nail_sebelum_admin < 50000:
         nail_biaya_admin = 2500
 
     nail_total_bayar = nail_sebelum_admin + nail_biaya_admin
     return nail_diskon, nail_potongan_voucher, nail_biaya_admin, nail_total_bayar
+
 
 # Pembuat: Moh. Fahri NIM: 266250111
 # Memvalidasi kode voucher (8 karakter, 'G', inisial nama kapital, dan 4 digit akhir NIM ketua '0109')
@@ -212,7 +215,7 @@ def fahri_cek_voucher(fahri_kode, fahri_nama):
         return False
     if len(fahri_nama_bersih) == 0:
         return False
-        
+
     fahri_huruf_awal_ketua = fahri_kode_bersih[0]
     fahri_huruf_awal_pelanggan = fahri_kode_bersih[1]
     fahri_inisial_pelanggan = fahri_nama_bersih[0].upper()
@@ -229,6 +232,7 @@ def fahri_cek_voucher(fahri_kode, fahri_nama):
 
     return True
 
+
 # Pembuat: Gading Siliwangi, Nail Al Gifari, dan Moh. Fahri
 # Tahap 1 (Gading): cetak struk transaksi, Tahap 2 (Nail): simpan ke file mode 'a', Tahap 3 (Fahri): baca rekap harian mode 'r'
 def gading_nail_fahri_laporan_harian(
@@ -244,9 +248,7 @@ def gading_nail_fahri_laporan_harian(
     gading_admin=0,
     gading_total=0
 ):
-
     if gading_nail_fahri_mode == "simpan":
-        # Tahap 1 — Gading Siliwangi: mencetak struk di terminal
         print("\nSTRUK TRANSAKSI WARKOP WALIKOTA")
         print("Pelanggan : " + gading_nama)
         print("\nDetail Pesanan:")
@@ -275,8 +277,7 @@ def gading_nail_fahri_laporan_harian(
         print("Biaya Admin               : Rp " + str(gading_admin))
         print("Total Bayar               : Rp " + str(gading_total))
         print("Terima kasih telah berkunjung ke Warkop Walikota.")
-        
-        # Tahap 2 — Nail Al Gifari: menyimpan riwayat transaksi dan mengembalikan total bayar
+
         nail_nama_file = "laporan_warkop_walikota.txt"
         nail_nama_bersih = (
             gading_nama.strip().replace("|", " ").replace("\n", " ").replace("\r", " ")
@@ -303,7 +304,6 @@ def gading_nail_fahri_laporan_harian(
         return nail_total_bayar
 
     elif gading_nail_fahri_mode == "rekap":
-        # Tahap 3 — Moh. Fahri: membaca ulang laporan harian dan menampilkan rekap
         fahri_nama_file = "laporan_warkop_walikota.txt"
         fahri_file = open(fahri_nama_file, "r")
         fahri_daftar_baris = fahri_file.readlines()
@@ -373,7 +373,8 @@ def gading_nail_fahri_laporan_harian(
             print("  Total Biaya Admin       : Rp " + str(fahri_total_admin))
             print("  Total Pendapatan Harian : Rp " + str(fahri_total_pendapatan))
 
-# Program Utama
+
+# Program Utama:
 ada_transaksi = False
 shift_berjalan = True
 
@@ -447,6 +448,3 @@ while shift_berjalan:
 
     else:
         print("Pilihan tidak valid. Silakan masukkan 1 atau 2.")
-
-
-        
