@@ -275,3 +275,33 @@ def gading_nail_fahri_laporan_harian(
         print("Biaya Admin               : Rp " + str(gading_admin))
         print("Total Bayar               : Rp " + str(gading_total))
         print("Terima kasih telah berkunjung ke Warkop Walikota.")
+        
+        # Tahap 2 — Nail Al Gifari: menyimpan riwayat transaksi dan mengembalikan total bayar
+        nail_nama_file = "laporan_warkop_walikota.txt"
+        nail_nama_bersih = (
+            gading_nama.strip().replace("|", " ").replace("\n", " ").replace("\r", " ")
+        )
+        nail_baris_simpan = (
+            nail_nama_bersih
+            + "|"
+            + str(gading_subtotal)
+            + "|"
+            + str(gading_diskon)
+            + "|"
+            + str(gading_voucher)
+            + "|"
+            + str(gading_admin)
+            + "|"
+            + str(gading_total)
+            + "\n"
+        )
+        nail_file = open(nail_nama_file, "a")
+        nail_file.write(nail_baris_simpan)
+        nail_file.close()
+        print("Riwayat transaksi tersimpan ke " + nail_nama_file)
+        nail_total_bayar = gading_total
+        return nail_total_bayar
+
+    elif gading_nail_fahri_mode == "rekap":
+
+        
