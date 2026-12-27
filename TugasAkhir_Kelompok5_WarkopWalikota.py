@@ -373,4 +373,80 @@ def gading_nail_fahri_laporan_harian(
             print("  Total Biaya Admin       : Rp " + str(fahri_total_admin))
             print("  Total Pendapatan Harian : Rp " + str(fahri_total_pendapatan))
 
+# Program Utama
+ada_transaksi = False
+shift_berjalan = True
+
+print("Sistem Kasir Warkop Walikota (Kelompok 5)")
+
+while shift_berjalan:
+    print("\nMenu Utama:")
+    print("  1. Layani Pelanggan Baru")
+    print("  2. TUTUP KASIR & Rekap Laporan Harian")
+    pilihan_menu = input("Pilih menu (1/2): ").strip()
+
+    if pilihan_menu == "1":
+        nama_pelanggan = ""
+        while nama_pelanggan == "":
+            nama_pelanggan = input("\nMasukkan nama pelanggan: ").strip()
+            if nama_pelanggan == "":
+                print("Nama pelanggan tidak boleh kosong.")
+
+        (
+            subtotal_pesan,
+            total_minuman_pesan,
+            jumlah_minuman_pesan,
+            daftar_nama_pesan,
+            daftar_jumlah_pesan,
+            daftar_harga_pesan,
+            daftar_subtotal_pesan
+        ) = gading_proses_pesanan()
+
+        if len(daftar_nama_pesan) == 0:
+            print("Tidak ada pesanan yang dikonfirmasi. Kembali ke menu utama.")
+            continue
+
+        kode_voucher = input("\nMasukkan kode voucher (kosongkan jika tidak ada): ").strip()
+        voucher_valid = False
+        if kode_voucher != "":
+            voucher_valid = fahri_cek_voucher(kode_voucher, nama_pelanggan)
+            if voucher_valid:
+                print("Voucher valid! Potongan Rp 5000 diterapkan.")
+            else:
+                print("Kode voucher tidak valid. Potongan tidak diterapkan.")
+
+        diskon_akhir, voucher_akhir, admin_akhir, total_akhir = nail_hitung_diskon_biaya(
+            subtotal_pesan,
+            total_minuman_pesan,
+            jumlah_minuman_pesan,
+            voucher_valid
+        )
+
+        total_tersimpan = gading_nail_fahri_laporan_harian(
+            "simpan",
+            nama_pelanggan,
+            daftar_nama_pesan,
+            daftar_jumlah_pesan,
+            daftar_harga_pesan,
+            daftar_subtotal_pesan,
+            subtotal_pesan,
+            diskon_akhir,
+            voucher_akhir,
+            admin_akhir,
+            total_akhir
+        )
+        ada_transaksi = True
+
+    elif pilihan_menu == "2":
+        if ada_transaksi:
+            gading_nail_fahri_laporan_harian("rekap")
+        else:
+            print("\nBelum ada transaksi pada shift ini.")
+        print("\nKasir ditutup. Terima kasih telah bertugas.")
+        shift_berjalan = False
+
+    else:
+        print("Pilihan tidak valid. Silakan masukkan 1 atau 2.")
+
+
         
